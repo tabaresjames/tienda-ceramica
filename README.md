@@ -26,6 +26,19 @@ npm run dev
 npm run build
 ```
 
+## Pruebas
+Batería E2E con Playwright (escritorio y móvil, Chromium): navegación, catálogo, carrito, ficha 3D, envío a WhatsApp y accesibilidad automática.
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+npm test
+```
+
+El envío a WhatsApp se comprueba interceptando `wa.me`: se valida el enlace y el texto del mensaje, no la entrega en un teléfono.
+
 La primera versión no cobra en línea ni sincroniza inventario: el comercio confirma disponibilidad, envío y total por WhatsApp.
 
 ---
@@ -46,5 +59,7 @@ Store name, WhatsApp number and currency live in `src/config.js`; products in `s
 
 ### Run it
 Requires Node.js 22.12+. Run `npm ci`, then `npm run dev` or `npm run build`.
+
+Run the end-to-end tests with `npx playwright install chromium` and then `npm test`.
 
 There is no online payment or inventory sync in this first version.

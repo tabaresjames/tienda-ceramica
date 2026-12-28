@@ -249,7 +249,8 @@ p { margin: 0; }
 .detail__info > .btn--wa { width: 100%; }
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 30px; height: 52px; }
 .stepper button { width: 46px; height: 100%; border: 0; background: transparent; font-size: 20px; }
-.stepper button:hover { color: var(--terra); }
+.stepper button:hover:not(:disabled) { color: var(--terra); }
+.stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
 .stepper span { min-width: 26px; text-align: center; font-weight: 600; }
 .stepper--sm { height: 40px; border-color: var(--line); }
 .stepper--sm button { width: 40px; }
@@ -279,6 +280,15 @@ p { margin: 0; }
 .toast-region { position: fixed; left: 0; right: 0; bottom: 18px; z-index: 50; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 22px; font-size: 14px; background: var(--glass-strong); animation: fade-up 0.4s var(--ease) both; }
 .toast__check { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sage-dark); color: #fff; }
+
+.toast__check.is-warning { background: var(--terra); }
+
+/* En pantallas bajas se desplaza todo el carrito para que el botón de enviar siga al alcance. */
+@media (max-height: 640px) {
+  .drawer { overflow-y: auto; }
+  .drawer > * { flex: none; }
+  .lines { overflow: visible; }
+}
 
 /* ---------- Animaciones ---------- */
 @keyframes bump { 0% { scale: 1; } 40% { scale: 1.3; } 70% { scale: 0.92; } 100% { scale: 1; } }

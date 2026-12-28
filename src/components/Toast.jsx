@@ -6,7 +6,7 @@ export default function Toast() {
     <div className="toast-region" role="status" aria-live="polite">
       {toast && (
         <div className="toast glass" key={toast.id}>
-          <span className="toast__check" aria-hidden="true">✓</span>
+          <span className={`toast__check ${toast.ok ? '' : 'is-warning'}`} aria-hidden="true">{toast.ok ? '✓' : '!'}</span>
           <span>{toast.text}</span>
           <button className="link-button" onClick={() => { dismissToast(); openCart() }}>Ver carrito</button>
         </div>

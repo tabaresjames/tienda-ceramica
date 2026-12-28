@@ -12,7 +12,8 @@ export default function ProductCard({ product, index, onOpen }) {
   const card = useRef(null)
   const reduced = usePrefersReducedMotion()
   const color = colors[colorId]
-  const size = product.sizes[Math.min(1, product.sizes.length - 1)]
+  // El botón rápido agrega el tamaño más económico: el mismo precio que anuncia "desde".
+  const size = product.sizes.find((s) => s.price === minPrice(product))
 
   function tilt(e) {
     if (reduced || e.pointerType !== 'mouse') return
@@ -30,7 +31,7 @@ export default function ProductCard({ product, index, onOpen }) {
     card.current.style.setProperty('--ry', '0deg')
   }
   function quickAdd() {
-    add(product.id, colorId, size.id, 1)
+    if (!add(product.id, colorId, size.id, 1)) return
     setAdded(true)
     setTimeout(() => setAdded(false), 1400)
   }

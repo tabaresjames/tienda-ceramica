@@ -1,6 +1,6 @@
 import Art from './Art.jsx'
 import Modal from './Modal.jsx'
-import { useCart } from '../cart/CartContext.jsx'
+import { MAX_QTY, useCart } from '../cart/CartContext.jsx'
 import { buildOrderMessage, whatsappUrl } from '../cart/whatsapp.js'
 import { formatPrice } from '../config.js'
 import { useAnimatedNumber } from '../hooks/useMotion.js'
@@ -42,7 +42,7 @@ export default function CartDrawer() {
                       <div className="stepper stepper--sm">
                         <button onClick={() => setQty(l.key, l.qty - 1)} aria-label={`Quitar una unidad de ${l.product.name}`}>−</button>
                         <span>{l.qty}</span>
-                        <button onClick={() => setQty(l.key, l.qty + 1)} aria-label={`Agregar una unidad de ${l.product.name}`}>+</button>
+                        <button onClick={() => setQty(l.key, l.qty + 1)} disabled={l.qty >= MAX_QTY} aria-label={`Agregar una unidad de ${l.product.name}`}>+</button>
                       </div>
                       <button className="link-button" onClick={() => remove(l.key)}>Quitar</button>
                     </div>

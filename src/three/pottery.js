@@ -321,7 +321,11 @@ export function createViewer(container, { mode = 'single', shape = 'vase', color
       rotation += dx
       drag.vel = dx
       drag.x = e.clientX
-      if (reducedMotion) render()
+      // Sin bucle de animación hay que aplicar el giro y redibujar aquí.
+      if (reducedMotion) {
+        stage.rotation.y = rotation
+        render()
+      }
     }
   }
   function onDown(e) {

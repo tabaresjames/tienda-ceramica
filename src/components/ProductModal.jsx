@@ -3,7 +3,7 @@ import Art from './Art.jsx'
 import Modal from './Modal.jsx'
 import { colors, getProduct } from '../data/products.js'
 import { formatPrice } from '../config.js'
-import { useCart } from '../cart/CartContext.jsx'
+import { MAX_QTY, useCart } from '../cart/CartContext.jsx'
 import { singleItemUrl } from '../cart/whatsapp.js'
 import { useAnimatedNumber, usePrefersReducedMotion } from '../hooks/useMotion.js'
 
@@ -95,9 +95,9 @@ function Detail({ productId, initialColor, onClose }) {
 
         <div className="detail__buy">
           <div className="stepper">
-            <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Quitar uno">−</button>
+            <button onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Quitar uno">−</button>
             <span aria-live="polite">{qty}</span>
-            <button onClick={() => setQty((q) => Math.min(9, q + 1))} aria-label="Agregar uno">+</button>
+            <button onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} disabled={qty >= MAX_QTY} aria-label="Agregar uno">+</button>
           </div>
           <button className="btn btn--primary btn--grow" onClick={addAndOpen}>
             Agregar al carrito · {formatPrice(total)}

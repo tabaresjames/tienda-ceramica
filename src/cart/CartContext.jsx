@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { colors, getProduct } from '../data/products.js'
 
 const STORAGE_KEY = 'casa-barro-cart-v1'
+export const MAX_QTY = 9
 const CartContext = createContext(null)
 
 function lineKey(productId, colorId, sizeId) {
@@ -11,10 +12,18 @@ function lineKey(productId, colorId, sizeId) {
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    // Solo se conservan líneas cuyo producto, color y tamaño siguen existiendo.
-    return raw.filter((l) => {
-      const p = getProduct(l.productId)
-      return p && p.colors.includes(l.colorId) && p.sizes.some((s) => s.id === l.sizeId) && l.qty > 0
+    // Lo guardado puede estar dañado o desactualizado: solo se conservan líneas válidas.
+    return raw.flatMap((l) => {
+      const p = l && getProduct(l.productId)
+      const valid =
+        p &&
+        p.colors.includes(l.colorId) &&
+        p.sizes.some((s) => s.id === l.sizeId) &&
+        Number.isInteger(l.qty) &&
+        l.qty > 0
+      if (!valid) return []
+      const { productId, colorId, sizeId } = l
+      return [{ key: lineKey(productId, colorId, sizeId), productId, colorId, sizeId, qty: Math.min(MAX_QTY, l.qty) }]
     })
   } catch {
     return []
@@ -28,13 +37,13 @@ function reducer(state, action) {
       const key = lineKey(productId, colorId, sizeId)
       const found = state.find((l) => l.key === key)
       if (found) {
-        return state.map((l) => (l.key === key ? { ...l, qty: Math.min(9, l.qty + qty) } : l))
+        return state.map((l) => (l.key === key ? { ...l, qty: Math.min(MAX_QTY, l.qty + qty) } : l))
       }
-      return [...state, { key, productId, colorId, sizeId, qty: Math.min(9, qty) }]
+      return [...state, { key, productId, colorId, sizeId, qty: Math.min(MAX_QTY, qty) }]
     }
     case 'qty':
       return state
-        .map((l) => (l.key === action.key ? { ...l, qty: Math.min(9, action.qty) } : l))
+        .map((l) => (l.key === action.key ? { ...l, qty: Math.min(MAX_QTY, action.qty) } : l))
         .filter((l) => l.qty > 0)
     case 'remove':
       return state.filter((l) => l.key !== action.key)
@@ -65,11 +74,26 @@ export function CartProvider({ children }) {
     return () => clearTimeout(t)
   }, [toast])
 
+  const linesRef = useRef(lines)
+  linesRef.current = lines
+
+  // Devuelve false si la línea ya estaba en el máximo y no se agregó nada.
   const add = useCallback((productId, colorId, sizeId, qty = 1) => {
-    dispatch({ type: 'add', productId, colorId, sizeId, qty })
-    const p = getProduct(productId)
-    setToast({ id: Date.now(), text: `${qty} × ${p.name} (${colors[colorId].name}) agregado al carrito` })
+    const product = getProduct(productId)
+    const size = product.sizes.find((s) => s.id === sizeId)
+    const detail = `${product.name} (${colors[colorId].name}, ${size.label})`
+    const current = linesRef.current.find((l) => l.key === lineKey(productId, colorId, sizeId))?.qty ?? 0
+    const added = Math.min(qty, MAX_QTY - current)
+
+    if (added <= 0) {
+      setToast({ id: Date.now(), ok: false, text: `Máximo ${MAX_QTY} unidades de ${detail}` })
+      return false
+    }
+    dispatch({ type: 'add', productId, colorId, sizeId, qty: added })
+    const limit = added < qty ? `. Máximo ${MAX_QTY} por pieza` : ''
+    setToast({ id: Date.now(), ok: true, text: `${added} × ${detail} agregado al carrito${limit}` })
     setBump((b) => b + 1)
+    return true
   }, [])
 
   const detailed = useMemo(
