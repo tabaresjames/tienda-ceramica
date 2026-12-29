@@ -2,6 +2,8 @@
 
 [English](#english) · Tienda de demostración: productos y precios ficticios.
 
+**Demo en vivo:** https://tienda-ceramica-two.vercel.app/
+
 ## Qué incluye
 - Catálogo con categorías, búsqueda y orden.
 - Variantes de color y tamaño, con vista 3D de cada pieza (Three.js / WebGL).

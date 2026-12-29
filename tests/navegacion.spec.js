@@ -49,3 +49,9 @@ test('no hay desplazamiento horizontal en ningún ancho', async ({ page }) => {
       .toBeLessThanOrEqual(0)
   }
 })
+
+test('deja claro que es una demostración y explica la privacidad', async ({ page }) => {
+  await expect(page.locator('.announce')).toContainText('no están a la venta')
+  await page.getByText('Aviso de demostración y privacidad').click()
+  await expect(page.getByRole('contentinfo')).toContainText('no se realizan ventas ni cobros')
+})

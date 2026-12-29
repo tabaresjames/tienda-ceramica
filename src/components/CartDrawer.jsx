@@ -56,7 +56,7 @@ export default function CartDrawer() {
             </details>
             <footer className="drawer__foot">
               <div className="subtotal"><span>Subtotal</span><strong>{formatPrice(animated)}</strong></div>
-              <p>El envío y el total final se confirman por WhatsApp.</p>
+              <p>Es una demostración: no se cobra ni se envía ningún producto.</p>
               <a className="btn btn--wa" href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp</a>
               <button className="link-button" onClick={clear}>Vaciar carrito</button>
             </footer>

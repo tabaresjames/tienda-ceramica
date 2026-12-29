@@ -18,7 +18,7 @@ export default function App() {
   return (
     <CartProvider>
       <a className="skip-link" href="#tienda">Saltar a la tienda</a>
-      <div className="announce">Tienda de demostración · Pedidos por WhatsApp</div>
+      <div className="announce">Demostración de portafolio: los productos son ficticios y no están a la venta</div>
       <Header />
       <main>
         <Hero />

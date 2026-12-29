@@ -218,6 +218,9 @@ p { margin: 0; }
 .footer__brand { font-family: var(--serif); font-size: 28px; color: var(--cream); margin-bottom: 10px; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
 .footer a:hover { color: #fff; text-decoration: underline; }
+.footer__legal { margin-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 18px; }
+.footer__legal summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--cream); }
+.footer__legal p { max-width: 720px; margin-top: 10px; }
 
 /* ---------- Capas: detalle y carrito ---------- */
 .overlay { position: fixed; inset: 0; z-index: 60; display: flex; background: rgba(40, 28, 18, 0.34); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); animation: fade 0.3s both; }
