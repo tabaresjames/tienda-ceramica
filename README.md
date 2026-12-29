@@ -10,7 +10,7 @@
 - Diseño adaptable (móvil primero) y navegación con teclado.
 
 ## Cómo adaptarla a otro comercio
-- Nombre, WhatsApp y moneda: `src/config.js` (el número incluido es de ejemplo).
+- Nombre, WhatsApp y moneda: `src/config.js`. Cambia el número de WhatsApp: los pedidos de la demo llegan al autor de la plantilla.
 - Productos, colores y categorías: `src/data/products.js`.
 - Paleta y tipografía: variables al inicio de `src/styles.css`.
 

@@ -2,8 +2,9 @@
 export const store = {
   name: 'Casa Barro',
   tagline: 'Cerámica con alma para tu casa.',
-  // Número de WhatsApp con indicativo de país y sin signos. Reemplázalo por el del comercio.
-  whatsapp: '573000000000',
+  // WhatsApp que recibe los pedidos: indicativo de país y número, sin signos.
+  // Al adaptar la plantilla, pon aquí el del comercio.
+  whatsapp: '573053273980',
   locale: 'es-CO',
   currency: 'COP',
 }
